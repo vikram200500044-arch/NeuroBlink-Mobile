@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10243B">
+    <meta name="description"
+          content="AI-based eye blink communication and assistance system">
+
+    <title>NeuroBlink Connect AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Application Header -->
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">N+</div>
+
+            <div>
+                <h1>NeuroBlink</h1>
+                <p>CLINICAL INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <span class="connection-badge" id="connectionStatus">
+            OFFLINE
+        </span>
+    </header>
+
+    <main>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+
+            <div class="page-heading">
+                <p class="eyebrow">CLINICAL WORKSPACE</p>
+                <h2>Patient Overview</h2>
+                <p>Intelligent visual monitoring</p>
+            </div>
+
+            <!-- Patient Status -->
+            <div class="status-card" id="statusCard">
+                <span>MONITORING STATUS</span>
+
+                <h2 id="patientStatus" aria-live="polite">
+                    STANDBY
+                </h2>
+
+                <p id="statusMessage">
+                    Start camera to begin monitoring
+                </p>
+
+                <div class="session-info">
+                    <span>Session duration</span>
+                    <strong id="sessionTimer">00:00:00</strong>
+                </div>
+            </div>
+
+            <!-- Camera Workspace -->
+            <div class="card camera-card">
+
+                <div class="card-heading">
+                    <h3>Live Observation</h3>
+                    <span id="trackingStatus">Inactive</span>
+                </div>
+
+                <div class="camera-container">
+
+                    <video id="cameraFeed"
+                           autoplay
+                           playsinline
+                           muted>
+                    </video>
+
+                    <canvas id="faceOverlay"></canvas>
+
+                    <div id="cameraPlaceholder"
+                         class="camera-placeholder">
+                        <div class="scan-icon">◎</div>
+                        <h3>Camera Offline</h3>
+                        <p>Start monitoring to activate AI vision</p>
+                    </div>
+
+                </div>
+
+                <div class="camera-controls">
+                    <button id="startCamera" class="btn-primary">
+                        Start Monitoring
+                    </button>
+
+                    <button id="stopCamera"
+                            class="btn-secondary" disabled>
+                        Stop
+                    </button>
+                </div>
+
+                <button id="calibrateEyes"
+                        class="btn-calibrate" disabled>
+                    Calibrate Eyes
+                </button>
+
+                <div class="calibration-panel">
+                    <progress id="calibrationProgress"
+                              value="0" max="100">
+                    </progress>
+
+                    <p id="calibrationMessage" aria-live="polite">
+                        Eye calibration pending
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Real-time Metrics -->
+            <div class="section-heading">
+                <h3>Live Telemetry</h3>
+                <span>Real-time analysis</span>
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <span>Total Blinks</span>
+                    <h2 id="blinkCount">0</h2>
+                    <small>Detected blinks</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Eye Aspect Ratio</span>
+                    <h2 id="earValue">—</h2>
+                    <small>Mean eye ratio</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Left Eye EAR</span>
+                    <h2 id="leftEar">—</h2>
+                    <small>Individual tracking</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Right Eye EAR</span>
+                    <h2 id="rightEar">—</h2>
+                    <small>Individual tracking</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Head Motion</span>
+                    <h2 id="headMotion">—</h2>
+                    <small>Movement analysis</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Vision FPS</span>
+                    <h2 id="fpsValue">—</h2>
+                    <small>Processing speed</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Eye Closure</span>
+                    <h2 id="closureDuration">—</h2>
+                    <small>Closure duration</small>
+                </div>
+
+                <div class="metric-card">
+                    <span>Face Tracking</span>
+                    <h2 id="faceStatus">Offline</h2>
+                    <small>Landmark availability</small>
+                </div>
+
+            </div>
+
+            <!-- Live Graph -->
+            <div class="card graph-card">
+                <div class="card-heading">
+                    <h3>Eye Activity</h3>
+                    <span>EAR waveform</span>
+                </div>
+
+                <canvas id="earChart"
+                        width="600" height="200">
+                </canvas>
+
+                <div class="graph-legend">
+                    <span>● Eye signal</span>
+                    <span>--- Threshold</span>
+                </div>
+            </div>
+
+            <!-- Emergency Controls -->
+            <div class="card emergency-card">
+                <h3>Emergency Assistance</h3>
+                <p>Local emergency alert controls</p>
+
+                <button id="manualSOS" class="btn-danger">
+                    TRIGGER EMERGENCY SOS
+                </button>
+
+                <button id="resetAlert" class="btn-secondary">
+                    Acknowledge / Reset
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Analytics Page -->
+        <section id="analytics" class="page">
+
+            <div class="page-heading">
+                <p class="eyebrow">VISION INTELLIGENCE</p>
+                <h2>Session Analytics</h2>
+                <p>Eye activity and monitoring statistics</p>
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <span>Blinks Per Minute</span>
+                    <h2 id="blinkRate">—</h2>
+                </div>
+
+                <div class="metric-card">
+                    <span>Average Blink Duration</span>
+                    <h2 id="averageBlink">—</h2>
+                </div>
+
+                <div class="metric-card">
+                    <span>Warnings</span>
+                    <h2 id="warningCount">0</h2>
+                </div>
+
+                <div class="metric-card">
+                    <span>Emergency Events</span>
+                    <h2 id="emergencyCount">0</h2>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <h3>Blink Activity Analysis</h3>
+                <canvas id="analyticsChart"
+                        width="600" height="250">
+                </canvas>
+            </div>
+
+        </section>
+
+        <!-- Event History -->
+        <section id="history" class="page">
+
+            <div class="page-heading">
+                <p class="eyebrow">MONITORING RECORDS</p>
+                <h2>Event History</h2>
+                <p>Recorded monitoring activities</p>
+            </div>
+
+            <div class="card">
+                <input type="search"
+                       id="eventSearch"
+                       placeholder="Search events..."
+                       aria-label="Search events">
+
+                <div id="eventList">
+                    <p>No monitoring events recorded.</p>
+                </div>
+
+                <button id="exportEvents" class="btn-primary">
+                    Export CSV Report
+                </button>
+
+                <button id="clearEvents" class="btn-secondary">
+                    Clear History
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Settings -->
+        <section id="settings" class="page">
+
+            <div class="page-heading">
+                <p class="eyebrow">SYSTEM CONFIGURATION</p>
+                <h2>Settings</h2>
+                <p>Personalize the monitoring system</p>
+            </div>
+
+            <div class="card settings-card">
+
+                <h3>Detection Sensitivity</h3>
+
+                <label for="earThreshold">
+                    EAR Threshold
+                </label>
+                <input type="number"
+                       id="earThreshold"
+                       value="0.22"
+                       min="0.05" max="0.50" step="0.01">
+
+                <label for="headSensitivity">
+                    Head Shake Threshold
+                </label>
+                <input type="number"
+                       id="headSensitivity"
+                       value="0.055"
+                       min="0.025" max="0.15" step="0.005">
+
+                <label for="warningDuration">
+                    Eye Closure Warning (seconds)
+                </label>
+                <input type="number"
+                       id="warningDuration"
+                       value="1.5"
+                       min="0.5" max="5" step="0.1">
+
+                <label for="emergencyDuration">
+                    Emergency Threshold (seconds)
+                </label>
+                <input type="number"
+                       id="emergencyDuration"
+                       value="3"
+                       min="1" max="10" step="0.1">
+
+                <button id="saveSettings" class="btn-primary">
+                    Save Configuration
+                </button>
+
+                <button id="resetSettings" class="btn-secondary">
+                    Restore Defaults
+                </button>
+
+            </div>
+
+            <div class="card">
+                <h3>About NeuroBlink</h3>
+                <p>NeuroBlink Connect AI</p>
+                <p>Mobile Clinical Edition V1.0</p>
+                <p>AI-based eye blink communication
+                   and emergency assistance system.</p>
+                <small>
+                    Research prototype. Not a validated medical device.
+                    Local alerts only. No caregiver connection.
+                </small>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-navigation">
+
+        <button class="nav-button active"
+                data-page="dashboard">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </button>
+
+        <button class="nav-button"
+                data-page="analytics">
+            <span class="nav-icon">▥</span>
+            <span>Analytics</span>
+        </button>
+
+        <button class="nav-button"
+                data-page="history">
+            <span class="nav-icon">◷</span>
+            <span>History</span>
+        </button>
+
+        <button class="nav-button"
+                data-page="settings">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+        </button>
+
+    </nav>
+
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

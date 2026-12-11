@@ -1,0 +1,40 @@
+
+{
+    "id": "./",
+    "name": "NeuroBlink Connect AI",
+    "short_name": "NeuroBlink",
+    "description": "AI-based eye blink communication and emergency assistance system",
+    "version": "1.0.0",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "display_override": [
+        "standalone",
+        "minimal-ui"
+    ],
+    "orientation": "portrait-primary",
+    "background_color": "#F0F4F8",
+    "theme_color": "#10243B",
+    "lang": "en-IN",
+    "dir": "ltr",
+    "categories": [
+        "health",
+        "medical",
+        "utilities"
+    ],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}
